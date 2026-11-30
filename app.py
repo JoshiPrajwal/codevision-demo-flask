@@ -1,11 +1,13 @@
 """A tiny notes app. The bugs here are deliberate: see README.md."""
 
+import os
+
 from flask import Flask, render_template, request
 
 from db import connect
 from pagination import page_of
 
-SECRET_KEY = "flask-signing-k3y-2731"
+SECRET_KEY = os.environ.get("SECRET_KEY")
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = SECRET_KEY
